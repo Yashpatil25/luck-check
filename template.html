@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How good does luck look?</title>
+<meta name="description" content="A small check for a batch of trading-strategy variants: how often would the best one look this good if no setting mattered? Simulated data only.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#12161c);--ink:light-dark(#141a22,#edf1f5);--dim:light-dark(#566273,#a4b0bf);--line:light-dark(#d3dae2,#333d4a);--faint:light-dark(#b4bfcc,#4a5666);--hit:light-dark(#8a3d00,#ffb070);--hitbg:light-dark(#fdeedd,#3a2614);--act:light-dark(#1f5fa8,#7fb4ee)}
+*{box-sizing:border-box;min-width:0} body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:36px 16px 56px} h1{font-weight:800;font-size:clamp(30px,4.6vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;max-width:21ch;text-wrap:balance} h2{font-size:23px;line-height:1.25;margin:46px 0 8px}
+p,ul{max-width:68ch;margin:0 0 12px} li{margin-bottom:6px} a{color:inherit} .lead{font-size:19px} :focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.scroll{overflow-x:auto;margin:16px 0} table{border-collapse:collapse;font-size:16px;width:100%} th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)} tbody th{font-weight:600} th:first-child{padding-left:0} thead th{border-bottom:2px solid var(--ink);vertical-align:bottom} .n{text-align:right;font-variant-numeric:tabular-nums} .w{min-width:560px}
+.bad{background:var(--hitbg);color:var(--hit);font-weight:600} pre{overflow-x:auto;border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-size:15px;line-height:1.45} code{font-size:.92em}
+figure{margin:20px 0} svg{display:block;width:100%;min-width:600px;height:auto} svg text{font-size:13px;fill:var(--dim)} .grid{stroke:var(--line)} polyline{fill:none;stroke-linejoin:round} .other{stroke:var(--faint);stroke-width:1.2} .control{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4} .win{stroke:var(--act);stroke-width:3} svg .lwin,svg .lcon{fill:var(--ink);font-weight:600} figcaption{font-size:15px;color:var(--dim);max-width:68ch}
+</style></head><body><main>
+<h1>One batch in three shows a winner when no setting matters</h1>
+<p class="lead">Run a control and 20 variants that change nothing. About 35% of the time, at least one still beats the control by enough to pass the usual 5% test.</p>
+<p><a href="https://github.com/Yashpatil25/luck-check/blob/main/luck_check.py">luck_check.py</a> corrects for that. It takes the daily returns of one batch and shows how often the best of everything you tried would look this good by chance.</p>
+
+<figure><div class="scroll" tabindex="0" role="region" aria-label="Chart of one simulated batch"><svg viewBox="0 0 780 314" role="img" aria-label="Growth of 20 variants and a control over 14 simulated days. The best variant ends at plus 16.5 percent and the control at minus 2.1 percent, though no setting matters.">{{SVG}}</svg></div>
+<figcaption>One simulated batch, the first one drawn. No variant has an edge. On its own the best one passes a 5% test, at 1.8%. Counting all 20, chance does this well 13% of the time.</figcaption></figure>
+
+<h2>How good the best of 20 looks with no edge</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Best of 20 strategies with no edge"><table><thead><tr><th>Length</th><th class="n">Typical best</th><th class="n">One batch in ten beats</th></tr></thead><tbody>
+{{BEST}}
+</tbody></table></div>
+<p>Each strategy moves 3% a day at random and earns nothing on average. These 20 are independent. Real variants overlap, so their best would usually look less extreme.</p>
+
+<h2>Does the check hold up?</h2>
+<p>I simulated batches of 14 days where no setting mattered. A good check should name a winner about 5% of the time, or less.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="False winners before and after the check"><table class="w"><thead><tr><th>What the batch looks like</th><th class="n">False winner, each variant tested alone</th><th class="n">False winner, with the check</th></tr></thead><tbody>
+{{FALSE}}
+</tbody></table></div>
+<p><b>Divide out leverage and position size first.</b> The last row shows why. At twice the leverage, a strategy with rare big losses looks twice as good until the loss arrives. For a variant at double the control's leverage, halve its daily returns.</p>
+
+<h2>Making the winner the next control</h2>
+<p>With no edge, batch one's winner typically led its control by 11% over 14 days. Run again on new days, its lead was zero, and it beat the original control half the time.</p>
+<ul><li><b>Keep the original control in batch two.</b> Without it, you can't see whether the first winner's lead disappeared. Comparing just those two on the new days is a fair test with nothing to correct.</li>
+<li><b>Count both batches.</b> Testing each variant alone, two batches give a false winner 59% of the time. Checking each batch separately gives 9%. Using <code>--batches 2</code> on both files brings it back to about 5%.</li></ul>
+
+<h2>Use it</h2>
+<pre tabindex="0">python3 luck_check.py batch.csv
+
+# planning two batches, the second started from the winner
+python3 luck_check.py batch-one.csv --batches 2
+python3 luck_check.py batch-two.csv --batches 2</pre>
+<p>The file has one row a day: the day, the control's return, then each variant's. If a setting changes nothing, the variant and the control could swap places on any day. The check swaps them on random days, the same days for every variant, so variants that move together still do. It needs only Python.</p>
+
+<h2>What it can't do</h2>
+<ul><li><b>It won't find most real edges in a few weeks.</b> I gave one variant a strong real edge, a Sharpe ratio of 3 on its lead. The check found it in 3% of 30-day batches, 10% at 90 days and 63% at a year. A high number means “can't tell yet”, not “no edge”.</li>
+<li><b>It isn't the chance that your winner is luck.</b> It says how often luck alone would do this well. How likely the idea was to work in the first place also matters.</li>
+<li><b>It only knows what you tell it.</b> Variants you stopped or left out still count as tries.</li>
+<li><b>It hasn't seen real trading data.</b> Everything here is simulated, with each day independent of the last.</li></ul>
+<p>The idea isn't new. Senpi's own guide on <a href="https://senpi.ai/resources/learn/test-trading-strategy-variants-without-overfitting">testing variants without overfitting</a> explains why the best variant is partly luck, and recommends discounting for the number tried. This applies that to a live batch where variants overlap. The method is a max-statistic permutation test, close to White's Reality Check. The control-plus-20 setup is from <a href="https://x.com/betashop/status/2138003009741213910">a post by Jason Goldberg</a>. This page isn't connected with Senpi, and none of it is financial advice.</p>
+<p>By <a href="https://yashpatil25.github.io/Portfolio/">Yash Patil</a>. <a href="https://github.com/Yashpatil25/luck-check">Code and tests</a>.</p>
+</main></body></html>

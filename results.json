@@ -1,0 +1,121 @@
+{
+ "best": {
+  "7": {
+   "typical": 0.15187009503888205,
+   "one_in_ten": 0.2207365692110635,
+   "average_strategy": 4.413236435821508e-06
+  },
+  "14": {
+   "typical": 0.21906897203045606,
+   "one_in_ten": 0.323690274059483,
+   "average_strategy": -7.715037529354936e-05
+  },
+  "30": {
+   "typical": 0.3320512882077338,
+   "one_in_ten": 0.5037742848139732,
+   "average_strategy": 6.580266122777206e-05
+  }
+ },
+ "false": {
+  "separate": {
+   "7": {
+    "alone": 0.59475,
+    "checked": 0.04375,
+    "checked_two_batches": 0.019
+   },
+   "14": {
+    "alone": 0.6535,
+    "checked": 0.052,
+    "checked_two_batches": 0.02375
+   },
+   "30": {
+    "alone": 0.61725,
+    "checked": 0.04825,
+    "checked_two_batches": 0.0265
+   }
+  },
+  "shared": {
+   "7": {
+    "alone": 0.3475,
+    "checked": 0.04825,
+    "checked_two_batches": 0.01975
+   },
+   "14": {
+    "alone": 0.35825,
+    "checked": 0.0465,
+    "checked_two_batches": 0.02475
+   },
+   "30": {
+    "alone": 0.34,
+    "checked": 0.05175,
+    "checked_two_batches": 0.0265
+   }
+  },
+  "families": {
+   "7": {
+    "alone": 0.26075,
+    "checked": 0.04775,
+    "checked_two_batches": 0.022
+   },
+   "14": {
+    "alone": 0.2505,
+    "checked": 0.04975,
+    "checked_two_batches": 0.023
+   },
+   "30": {
+    "alone": 0.25275,
+    "checked": 0.04675,
+    "checked_two_batches": 0.0235
+   }
+  },
+  "jumpy": {
+   "7": {
+    "alone": 0.0005,
+    "checked": 0.0,
+    "checked_two_batches": 0.0
+   },
+   "14": {
+    "alone": 0.0075,
+    "checked": 0.0015,
+    "checked_two_batches": 0.0
+   },
+   "30": {
+    "alone": 0.1215,
+    "checked": 0.02775,
+    "checked_two_batches": 0.008
+   }
+  },
+  "leverage": {
+   "7": {
+    "alone": 0.76675,
+    "checked": 0.266,
+    "checked_two_batches": 0.14725
+   },
+   "14": {
+    "alone": 0.9475,
+    "checked": 0.40975,
+    "checked_two_batches": 0.3155
+   },
+   "30": {
+    "alone": 0.63175,
+    "checked": 0.301,
+    "checked_two_batches": 0.23525
+   }
+  }
+ },
+ "found": {
+  "7": 0.01,
+  "14": 0.018,
+  "30": 0.0325,
+  "90": 0.1035,
+  "365": 0.6265
+ },
+ "second": {
+  "winner_lead_in_batch_one": 0.1081107116126781,
+  "same_winner_lead_in_batch_two": -8.581539966967533e-07,
+  "still_ahead": 0.5,
+  "either_batch_alone": 0.5881569375,
+  "either_batch_checked": 0.09083774999999994,
+  "either_batch_counted": 0.04888743750000013
+ }
+}
